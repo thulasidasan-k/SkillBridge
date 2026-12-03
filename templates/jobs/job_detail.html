@@ -1,0 +1,124 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ job.title }} | SkillBridge{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-9">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body p-4">
+
+                    <h2 class="fw-bold">{{ job.title }}</h2>
+
+                    <h5 class="text-primary mb-4">
+                        {{ job.company_name }}
+                    </h5>
+
+                    <div class="row mb-4">
+
+                        <div class="col-md-6 mb-3">
+                            <strong>Location</strong>
+                            <p>{{ job.location }}</p>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <strong>Job Type</strong>
+                            <p>{{ job.get_job_type_display }}</p>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <strong>Experience Level</strong>
+                            <p>{{ job.get_experience_level_display }}</p>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <strong>Salary</strong>
+                            <p>
+                                {% if job.salary_min %}
+                                    ₹{{ job.salary_min }}
+                                {% else %}
+                                    Not specified
+                                {% endif %}
+
+                                -
+
+                                {% if job.salary_max %}
+                                    ₹{{ job.salary_max }}
+                                {% else %}
+                                    Not specified
+                                {% endif %}
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <h5 class="fw-bold">Job Description</h5>
+                    <p>{{ job.description|linebreaks }}</p>
+
+                    <h5 class="fw-bold mt-4">Responsibilities</h5>
+                    <p>{{ job.responsibilities|default:"Not specified"|linebreaks }}</p>
+
+                    <h5 class="fw-bold mt-4">Qualifications</h5>
+                    <p>{{ job.qualifications|default:"Not specified"|linebreaks }}</p>
+
+                    <h5 class="fw-bold mt-4">Required Skills</h5>
+
+                    {% for skill in job.required_skills.all %}
+                        <span class="badge bg-primary me-2 mb-2">
+                            {{ skill.name }}
+                        </span>
+                    {% empty %}
+                        <p class="text-muted">No specific skills listed.</p>
+                    {% endfor %}
+
+                    <hr>
+
+                    <p class="text-muted">
+                        Application Deadline:
+                        {% if job.application_deadline %}
+                            {{ job.application_deadline|date:"d M Y" }}
+                        {% else %}
+                            Not specified
+                        {% endif %}
+                    </p>
+
+{% if user.role == 'student' %}
+    {% if not has_applied %}
+        <a href="{% url 'applications:apply' job.id %}"
+           class="btn btn-success btn-lg mt-3">
+            Apply Now
+        </a>
+    {% else %}
+        <button class="btn btn-secondary btn-lg mt-3" disabled>
+            Already Applied
+        </button>
+    {% endif %}
+{% endif %}
+
+
+                    <a href="{% url 'jobs:browse' %}"
+                       class="btn btn-outline-secondary mt-3">
+                       
+                        Back to Jobs
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

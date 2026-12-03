@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}My Notifications{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="mb-4">My Notifications 🔔</h2>
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+            <div class="card mb-3 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5>{{ notification.title }}</h5>
+
+                    <p>{{ notification.message }}</p>
+
+                    <small class="text-muted">
+                        {{ notification.created_at }}
+                    </small>
+
+                    {% if notification.is_read %}
+                        <span class="badge bg-success">Read</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Unread</span>
+
+                        <a href="{% url 'notifications:mark_as_read' notification.id %}"
+                           class="btn btn-sm btn-primary ms-2">
+                            Mark as Read
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="alert alert-info">
+            No notifications available.
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Jobs | SkillBridge{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">My Jobs</h2>
+            <p class="text-muted">Manage your job postings.</p>
+        </div>
+
+        <a href="{% url 'jobs:create' %}" class="btn btn-primary">
+            + Post New Job
+        </a>
+
+    </div>
+
+    {% if jobs %}
+
+        <div class="row g-4">
+
+            {% for job in jobs %}
+
+                <div class="col-md-6">
+
+                    <div class="card shadow-sm border-0 h-100">
+
+                        <div class="card-body p-4">
+
+                            <h5 class="fw-bold">{{ job.title }}</h5>
+
+                            <p class="text-muted mb-2">
+                                {{ job.company_name }}
+                            </p>
+
+                            <p class="mb-2">
+                                <strong>Location:</strong> {{ job.location }}
+                            </p>
+
+                            <p class="mb-2">
+                                <strong>Job Type:</strong> {{ job.get_job_type_display }}
+                            </p>
+
+                            <p class="mb-3">
+                                <strong>Experience:</strong>
+                                {{ job.get_experience_level_display }}
+                            </p>
+
+                            <span class="badge bg-primary">
+                                {{ job.get_status_display }}
+                            </span>
+
+<div class="d-flex gap-2 mt-3">
+
+    <a href="{% url 'jobs:edit' job.id %}"
+       class="btn btn-warning btn-sm">
+        Edit Job
+    </a>
+
+    <form method="POST"
+          action="{% url 'jobs:delete' job.id %}"
+          onsubmit="return confirm('Are you sure you want to delete this job?');">
+
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-danger btn-sm">
+            Delete Job
+        </button>
+
+    </form>
+
+</div>
+
+
+                            <hr>
+
+                            <small class="text-muted">
+                                Posted: {{ job.created_at|date:"d M Y" }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+
+                <h5>No jobs posted yet!</h5>
+
+                <p class="text-muted">
+                    Start by creating your first job posting.
+                </p>
+
+                <a href="{% url 'jobs:create' %}" class="btn btn-primary">
+                    Create Your First Job
+                </a>
+
+            </div>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

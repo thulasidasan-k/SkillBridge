@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101b35;
+            --blue: #4361ee;
+            --light-blue: #eef2ff;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fc;
+            font-family: Arial, sans-serif;
+            color: var(--text);
+        }
+
+        .main-content h3,
+        .section-card h4 {
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: var(--navy);
+            padding: 32px 20px;
+        }
+
+        .brand {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 45px;
+            letter-spacing: -1px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #aebbd3;
+            text-decoration: none;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all .25s ease;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            color: white;
+            background: var(--blue);
+            box-shadow: 0 6px 18px rgba(67, 97, 238, .3);
+        }
+
+        .main-content {
+            padding: 42px;
+        }
+
+        .main-content h3 {
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e8ecf4;
+            padding: 28px;
+            border-radius: 20px;
+            min-height: 165px;
+            box-shadow: 0 8px 25px rgba(16, 27, 53, .04);
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(16, 27, 53, .09);
+        }
+
+        .stat-card h6 {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .stat-card h2 {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--blue);
+            margin-top: 17px;
+        }
+
+        .stat-card small {
+            display: block;
+            margin-top: 8px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 22px;
+        }
+
+        .icon-blue {
+            background: #e8efff;
+        }
+
+        .icon-purple {
+            background: #f1eaff;
+        }
+
+        .icon-orange {
+            background: #fff2df;
+        }
+
+        .icon-green {
+            background: #e3f9ed;
+        }
+
+        .welcome-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #101b35, #3157d5, #5375f4);
+            padding: 45px;
+            color: white;
+            border-radius: 22px;
+            margin-bottom: 35px;
+            box-shadow: 0 14px 30px rgba(49, 87, 213, .2);
+        }
+
+        .welcome-card h2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .welcome-card p {
+            color: #e0e7ff;
+            font-size: 15px;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #e8ecf4;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(16, 27, 53, .04);
+        }
+
+        .section-card h4 {
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+
+        .section-card .border-bottom {
+            border-color: #edf0f6 !important;
+        }
+
+        .recommended-job-card {
+            background: #fff;
+            border: 1px solid #e8ecf4 !important;
+            border-radius: 15px;
+            transition: all .25s ease;
+        }
+
+        .recommended-job-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(16, 27, 53, .07);
+            border-color: #c7d2fe !important;
+        }
+
+        .recommended-job-card h5 {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .application-table {
+            margin-bottom: 0;
+        }
+
+        .application-table thead th {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            background: #f8faff;
+            padding: 16px;
+            border-bottom: 1px solid #e8ecf4;
+        }
+
+        .application-table tbody td {
+            padding: 18px 16px;
+            color: #334155;
+            border-bottom: 1px solid #edf0f6;
+            vertical-align: middle;
+        }
+
+        .application-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .application-table tbody tr:hover {
+            background: #f8faff;
+        }
+
+        .applicant-name {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-pending {
+            background: #fff2df;
+            color: #b76e00;
+        }
+
+        .status-shortlisted {
+            background: #e3f9ed;
+            color: #15803d;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .status-other {
+            background: #e8efff;
+            color: #3157d5;
+        }
+
+        .logout-link {
+            margin-top: 40px;
+            background: #dc3545;
+            color: white !important;
+        }
+
+        .logout-link:hover {
+            background: #b91c1c !important;
+        }
+
+        @media (max-width: 767px) {
+            .sidebar {
+                min-height: auto;
+                padding: 20px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .welcome-card {
+                padding: 28px;
+            }
+
+            .welcome-card h2 {
+                font-size: 23px;
+            }
+
+            .section-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar">
+
+            <div class="brand">SkillBridge</div>
+
+            <a href="/" class="active">Dashboard</a>
+            <a href="/admin/">Admin Panel</a>
+
+            {% if request.user.role == 'student' %}
+
+                <a href="{% url 'students:profile' %}">My Profile</a>
+                <a href="{% url 'skills:list' %}">My Skills</a>
+                <a href="{% url 'jobs:browse' %}">Find Jobs</a>
+                <a href="{% url 'applications:my_applications' %}">My Applications</a>
+
+            {% elif request.user.role == 'recruiter' %}
+
+                <a href="{% url 'recruiters:profile' %}">Company Profile</a>
+                <a href="{% url 'jobs:create' %}">Post Jobs</a>
+                <a href="{% url 'jobs:my_jobs' %}">Manage Jobs</a>
+                <a href="{% url 'applications:recruiter_applications' %}">Applications</a>
+
+            {% elif request.user.role == 'admin' %}
+
+                <a href="/admin/accounts/user/">Manage Students</a>
+                <a href="/admin/recruiters/recruiterprofile/">Manage Recruiters</a>
+                <a href="/admin/jobs/job/">Manage Jobs</a>
+
+            {% endif %}
+
+            <a href="{% url 'accounts:logout' %}" class="logout-link">
+                Logout
+            </a>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 main-content">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3>Dashboard</h3>
+
+                <span class="text-muted">
+                    {{ request.user.email }}
+                </span>
+            </div>
+
+            <div class="welcome-card">
+                <h2>Welcome, {{ request.user.username }}! 👋</h2>
+
+                <p class="mb-0">
+                    Welcome to your SkillBridge {{ request.user.get_role_display }} dashboard.
+                </p>
+            </div>
+
+            <!-- Student Dashboard -->
+            {% if request.user.role == 'student' %}
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6>Total Skills</h6>
+                                <span class="stat-icon icon-blue">💡</span>
+                            </div>
+
+                            <h2>{{ total_skills|default:0 }}</h2>
+                            <small class="text-muted">Your added skills</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6>Total Applications</h6>
+                                <span class="stat-icon icon-purple">📄</span>
+                            </div>
+
+                            <h2>{{ total_applications|default:0 }}</h2>
+                            <small class="text-muted">Jobs you applied for</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6>Pending Applications</h6>
+                                <span class="stat-icon icon-orange">⏳</span>
+                            </div>
+
+                            <h2>{{ pending_applications|default:0 }}</h2>
+                            <small class="text-muted">Awaiting response</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Recommended Jobs -->
+                <div class="section-card">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="mb-1">Recommended Jobs</h4>
+
+                            <p class="text-muted mb-0">
+                                Jobs recommended based on your skills
+                            </p>
+                        </div>
+
+                        <span class="badge bg-primary">For You</span>
+                    </div>
+
+                    {% for match in recommended_jobs %}
+
+                        <div class="recommended-job-card p-3 mb-3">
+
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+
+                                <div>
+                                    <h5 class="mb-1">
+                                        {{ match.job.title }}
+                                    </h5>
+
+                                    <p class="text-muted mb-2">
+                                        {{ match.job.company_name }}
+                                    </p>
+                                </div>
+
+                                <span class="badge bg-success">
+                                    {{ match.match_percentage }}% Match
+                                </span>
+
+                            </div>
+
+                            <div class="progress mb-3" style="height: 8px;">
+                                <div class="progress-bar bg-primary"
+                                     role="progressbar"
+                                     style="width: {{ match.match_percentage }}%;"
+                                     aria-valuenow="{{ match.match_percentage }}"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100">
+                                </div>
+                            </div>
+
+                            <a href="{% url 'jobs:browse' %}"
+                               class="btn btn-outline-primary btn-sm">
+                                View Jobs
+                            </a>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p class="text-muted mt-3">
+                            No job recommendations available yet.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            <!-- Recruiter Dashboard -->
+            {% elif request.user.role == 'recruiter' %}
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6>Total Jobs</h6>
+                                <span class="stat-icon icon-blue">💼</span>
+                            </div>
+
+                            <h2>{{ total_jobs|default:0 }}</h2>
+                            <small class="text-muted">Jobs posted by you</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6>Active Jobs</h6>
+                                <span class="stat-icon icon-green">✅</span>
+                            </div>
+
+                            <h2>{{ active_jobs|default:0 }}</h2>
+                            <small class="text-muted">Currently active listings</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6>Total Applications</h6>
+                                <span class="stat-icon icon-purple">📩</span>
+                            </div>
+
+                            <h2>{{ total_applications|default:0 }}</h2>
+                            <small class="text-muted">Applications received</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Recent Applications -->
+                <div class="section-card">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="mb-0">Recent Applications</h4>
+
+                        <a href="{% url 'applications:recruiter_applications' %}"
+                           class="btn btn-sm btn-primary">
+                            View All
+                        </a>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table application-table align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>Applicant</th>
+                                    <th>Job Position</th>
+                                    <th>Applied Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for application in recent_applications %}
+
+                                    <tr>
+                                        <td>
+                                            <span class="applicant-name">
+                                                {{ application.student.username }}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            {{ application.job.title }}
+                                        </td>
+
+                                        <td>
+
+                                            {% if application.status == 'pending' %}
+
+                                                <span class="status-badge status-pending">
+                                                    Pending
+                                                </span>
+
+                                            {% elif application.status == 'shortlisted' %}
+
+                                                <span class="status-badge status-shortlisted">
+                                                    Shortlisted
+                                                </span>
+
+                                            {% elif application.status == 'rejected' %}
+
+                                                <span class="status-badge status-rejected">
+                                                    Rejected
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="status-badge status-other">
+                                                    {{ application.get_status_display }}
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+                                    </tr>
+
+                                {% empty %}
+
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted py-4">
+                                            No applications received yet.
+                                        </td>
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+            <!-- Admin Dashboard -->
+            {% elif request.user.role == 'admin' %}
+
+                <div class="row g-4">
+
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6>Total Students</h6>
+                                <span class="stat-icon icon-blue">🎓</span>
+                            </div>
+
+                            <h2>{{ total_students|default:0 }}</h2>
+                            <small class="text-muted">Registered students</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6>Total Recruiters</h6>
+                                <span class="stat-icon icon-purple">🏢</span>
+                            </div>
+
+                            <h2>{{ total_recruiters|default:0 }}</h2>
+                            <small class="text-muted">Registered recruiters</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6>Total Jobs</h6>
+                                <span class="stat-icon icon-orange">💼</span>
+                            </div>
+
+                            <h2>{{ total_jobs|default:0 }}</h2>
+                            <small class="text-muted">Available job listings</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6>Total Applications</h6>
+                                <span class="stat-icon icon-green">📊</span>
+                            </div>
+
+                            <h2>{{ total_applications|default:0 }}</h2>
+                            <small class="text-muted">Applications submitted</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="section-card">
+
+                    <h4>System Administration</h4>
+
+                    <p class="text-muted">
+                        Manage users, recruiters, jobs and platform activity.
+                    </p>
+
+                    <a href="/admin/" class="btn btn-primary">
+                        Open Admin Panel
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

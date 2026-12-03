@@ -1,0 +1,24 @@
+# Virtual environment
+env/
+venv/
+.venv/
+
+# Environment secrets
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Database
+db.sqlite3
+
+# Uploaded files
+media/
+
+# Static files
+staticfiles/
+
+# Editor settings
+.vscode/
+.idea/

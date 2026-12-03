@@ -1,0 +1,86 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Recommended Jobs{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <h2 class="mb-2">Smart Job Recommendations</h2>
+    <p class="text-muted mb-4">
+        Jobs recommended based on your skills.
+    </p>
+
+    {% if recommendations %}
+        <div class="row">
+
+            {% for result in recommendations %}
+                <div class="col-md-6 mb-4">
+
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+
+                            <h5>{{ result.job.title }}</h5>
+
+                            <p class="text-muted">
+                                {{ result.job.company_name }}
+                                | {{ result.job.location }}
+                            </p>
+
+                            <h4 class="text-success">
+                                {{ result.match_percentage }}% Match
+                            </h4>
+
+                            <div class="progress mb-3" style="height: 10px;">
+                                <div class="progress-bar bg-success"
+                                     role="progressbar"
+                                     style="width: {{ result.match_percentage }}%;">
+                                </div>
+                            </div>
+
+                            <h6>Matched Skills</h6>
+
+                            {% for skill in result.matched_skills.all %}
+                                <span class="badge bg-success mb-2">
+                                    {{ skill.name }}
+                                </span>
+                            {% empty %}
+                                <p class="text-muted">No matching skills.</p>
+                            {% endfor %}
+
+                            <hr>
+
+                            <h6>Missing Skills</h6>
+
+                            {% for skill in result.missing_skills.all %}
+                                <span class="badge bg-warning text-dark mb-2">
+                                    {{ skill.name }}
+                                </span>
+                            {% empty %}
+                                <p class="text-success">You have all required skills!</p>
+                            {% endfor %}
+
+                            <hr>
+
+                            <a href="{% url 'jobs:detail' result.job.id %}"
+                               class="btn btn-primary">
+                                View Job
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+        <div class="alert alert-info">
+            No job recommendations available yet.
+            Add skills to your profile or check back later.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

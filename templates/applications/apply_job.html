@@ -1,0 +1,49 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Apply for {{ job.title }}{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 750px;">
+        <div class="card-body p-4">
+
+            <h2 class="mb-2">Apply for Job</h2>
+
+            <h5 class="text-primary">{{ job.title }}</h5>
+            <p class="text-muted">{{ job.company_name }}</p>
+
+            <hr>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Cover Letter</label>
+                    {{ form.cover_letter }}
+                    {{ form.cover_letter.errors }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Upload Resume</label>
+                    {{ form.resume }}
+                    {{ form.resume.errors }}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Submit Application
+                </button>
+
+                <a href="{% url 'jobs:detail' job.id %}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
